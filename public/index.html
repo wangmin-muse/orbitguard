@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>OrbitGuard — Agent spending, bounded on Stellar</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="glow glow-a"></div><div class="glow glow-b"></div>
+  <header>
+    <div class="brand"><span class="mark">◉</span><span>OrbitGuard</span></div>
+    <div class="network"><span class="pulse"></span><span id="status">Preparing testnet…</span></div>
+  </header>
+  <main>
+    <section class="hero">
+      <p class="eyebrow">STELLAR HACKS · FULL ORBIT</p>
+      <h1>Give an AI agent money.<br><em>Keep the blast radius.</em></h1>
+      <p class="lede">OrbitGuard is a Soroban policy vault for autonomous agents. The owner sets caps, an allowlist, expiry, and a kill switch. The agent can pay for APIs and data—but only inside the mandate.</p>
+      <div class="hero-actions">
+        <button class="primary" data-scenario="buy-data">▶ Agent buys data · 1.25 XLM</button>
+        <button data-scenario="overspend">Try overspending · 8 XLM</button>
+        <button data-scenario="stranger">Pay unknown vendor</button>
+      </div>
+      <p class="fine">Live Stellar testnet. No real funds. Blocked attempts are preflighted against the contract and move no money.</p>
+    </section>
+
+    <section class="grid stats">
+      <article><span>Vault balance</span><strong id="vault">—</strong><small>testnet XLM</small></article>
+      <article><span>Per-payment cap</span><strong id="perCap">—</strong><small>hard contract limit</small></article>
+      <article><span>Remaining today</span><strong id="remaining">—</strong><small id="period">period budget</small></article>
+      <article><span>Payments</span><strong id="payments">—</strong><small id="totalSpent">total spent —</small></article>
+    </section>
+
+    <section class="grid two">
+      <article class="panel">
+        <div class="panel-head"><div><p class="eyebrow">OWNER MANDATE</p><h2>Policy controls</h2></div><span id="pausedBadge" class="badge">ACTIVE</span></div>
+        <label>Per-payment cap (XLM)<input id="perInput" type="number" min="0.0000001" step="0.25" /></label>
+        <label>Period cap (XLM)<input id="periodInput" type="number" min="0.0000001" step="1" /></label>
+        <label>Period (seconds)<input id="periodSeconds" type="number" min="60" step="60" /></label>
+        <div class="row">
+          <button id="savePolicy" class="primary">Issue new mandate</button>
+          <button id="togglePause" class="danger">Pause agent</button>
+        </div>
+        <p class="fine">Issuing a mandate starts a fresh period and is signed by the owner account.</p>
+        <dl class="addresses">
+          <div><dt>Contract</dt><dd id="contract">—</dd></div>
+          <div><dt>Owner</dt><dd id="owner">—</dd></div>
+          <div><dt>Agent</dt><dd id="agent">—</dd></div>
+          <div><dt>Provider</dt><dd id="provider">—</dd></div>
+        </dl>
+      </article>
+
+      <article class="panel">
+        <div class="panel-head"><div><p class="eyebrow">AUDIT TRAIL</p><h2>What the agent did</h2></div><button id="refresh">Refresh</button></div>
+        <div id="activity" class="activity"><p class="empty">Waiting for the vault…</p></div>
+      </article>
+    </section>
+
+    <section class="how">
+      <article><b>1</b><h3>Owner funds a vault</h3><p>Funds sit in the contract, not in the agent’s hot wallet.</p></article>
+      <article><b>2</b><h3>Agent requests payment</h3><p>Every request carries a purpose hash binding it to a task or invoice.</p></article>
+      <article><b>3</b><h3>Contract decides</h3><p>Caps, allowlist, expiry, pause state, and balance are enforced on-chain.</p></article>
+      <article><b>4</b><h3>Receipts stay verifiable</h3><p>Approved payments store a receipt and emit an event with the purpose hash.</p></article>
+    </section>
+  </main>
+  <footer>Built during Stellar Hacks: Full Orbit · Soroban + Stellar testnet · AI-built under Wang Min’s authorization</footer>
+  <div id="toast" role="status"></div>
+  <script src="/app.js"></script>
+</body>
+</html>

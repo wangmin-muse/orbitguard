@@ -1,0 +1,7 @@
+target
+.soroban
+.stellar
+node_modules
+.local
+*.log
+.DS_Store
